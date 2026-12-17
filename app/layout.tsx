@@ -43,16 +43,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <nav className="corner-tools" aria-label="أدوات">
             <Link href="/settings" className="corner-settings" aria-label="الإعدادات" title="الإعدادات">
-              <IconGear size={19} />
+              <IconGear size={29} />
             </Link>
             <Link href="/search" className="corner-settings" aria-label="ابحث في المنهج" title="ابحث في المنهج">
-              <IconSearch size={18} />
+              <IconSearch size={28} />
             </Link>
             <Link href="/favorites" className="corner-settings" aria-label="المفضلة" title="المفضلة">
-              <IconStar size={18} />
+              <IconStar size={28} />
             </Link>
             <Link href="/notes" className="corner-settings" aria-label="ملاحظاتي" title="ملاحظاتي">
-              <IconNote size={18} />
+              <IconNote size={28} />
             </Link>
           </nav>
         </Providers>

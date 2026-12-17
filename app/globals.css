@@ -54,16 +54,29 @@ img{max-width:100%}
 .footnote{color:var(--muted);font-size:.88rem}
 .eyebrow{color:var(--muted);font-size:.9rem;font-weight:700}
 
-/* tiny corner settings — the only chrome, like the reference */
+/* corner tools — same top-left spot, but big and unmistakable (user
+   2026-12-17: «صغيرة جدا لدرجة إنهم يكادوا مش يبانوا»). ~1.5× the old
+   38px button with ~1.55× icons, solid CTA-yellow fill + dark-brown icon
+   + strong border/shadow so they read on the brown hero, cream pages,
+   and dark theme alike. */
 .corner-settings{
   position:fixed;top:14px;left:14px;z-index:80;
-  width:38px;height:38px;opacity:.92;border-radius:50%;display:grid;place-items:center;
-  color:#f4f1ea;background:rgba(43,33,24,.45);text-decoration:none;
-  border:1px solid rgba(244,241,234,.25);backdrop-filter:blur(6px);
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  color:#2b2118;background:var(--yellow);text-decoration:none;
+  border:2px solid #b97f14;
+  box-shadow:0 8px 22px rgba(36,26,18,.42),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
 }
-.corner-settings:hover{background:rgba(43,33,24,.75)}
-:root[data-theme="light"] .corner-settings{color:var(--muted);background:rgba(247,243,234,.7);border-color:var(--line)}
-body:has(.home-one) .corner-settings{color:#f4f1ea;background:rgba(43,33,24,.45);border-color:rgba(244,241,234,.25)}
+.corner-settings svg{stroke-width:2.4}
+.corner-settings:hover{
+  background:var(--gold);transform:translateY(-2px) scale(1.04);
+  box-shadow:0 12px 28px rgba(36,26,18,.48),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.corner-settings:active{transform:translateY(0) scale(.98)}
+@media (prefers-reduced-motion:reduce){
+  .corner-settings{transition:none}
+  .corner-settings:hover,.corner-settings:active{transform:none}
+}
 
 /* ================= HOME: ONE screen — papers + headline + six books =================
    User (2026-12-17): books on the SAME first screen as the scattered-papers
@@ -200,7 +213,7 @@ body:has(.home-one) .corner-settings{color:#f4f1ea;background:rgba(43,33,24,.45)
 .book-motif svg{width:62%;height:auto;max-height:150px}
 .book-foot{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.85)}
 @media (max-width:820px){
-  .home-one{gap:8px;padding-top:52px}
+  .home-one{gap:8px;padding-top:86px}
   .hero-title{font-size:clamp(2rem,9.5vw,2.6rem)}
   .hero-days{font-size:clamp(1.55rem,7.5vw,2rem)}
   .hero-sub{font-size:.92rem;margin-top:6px}
@@ -220,12 +233,13 @@ body:has(.home-one) .corner-settings{color:#f4f1ea;background:rgba(43,33,24,.45)
 /* ================= SUBJECT / CREAM PAGES (frame-015/018) ================= */
 .page{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4.5vw,56px) 80px}
 .page-narrow{max-width:880px;margin:0 auto;padding:0 clamp(18px,4.5vw,40px) 80px}
-.subject-top{position:relative;padding-top:39px}
+/* top padding clears the fixed 56px corner tools (top:14 + 56 = 70) */
+.subject-top{position:relative;padding-top:88px}
 .subject-top::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
   width:100vw;height:5px;background:var(--subj)}
 .back-corner{
-  position:absolute;top:16px;inset-inline-end:0;color:var(--muted);
-  font-size:.9rem;font-weight:700;text-decoration:none;
+  display:block;text-align:end;margin-bottom:10px;color:var(--muted);
+  font-size:.95rem;font-weight:700;text-decoration:none;
 }
 .back-corner:hover{color:var(--subj-ink)}
 .subject-head{position:relative;margin-bottom:30px}
@@ -560,10 +574,10 @@ details.qa p{margin:0 0 16px;line-height:1.95;color:var(--text)}
 /* corner cluster: gear stays top-left, search/star/note beside it */
 .corner-tools{
   position:fixed;top:14px;left:14px;z-index:80;
-  display:flex;gap:8px;direction:ltr;
+  display:flex;gap:10px;direction:ltr;
 }
-.corner-tools .corner-settings{position:static}
-.corner-settings:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.corner-tools .corner-settings{position:static;flex:none}
+.corner-settings:focus-visible{outline:3px solid #2b2118;outline-offset:3px}
 
 .search-box{
   display:flex;align-items:center;gap:10px;
