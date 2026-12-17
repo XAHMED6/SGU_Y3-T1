@@ -23,6 +23,14 @@
   --paper:#f4f1ea; --paper-2:#e9e4d8;
   --gold:#f2b63c; --yellow:#f5c04a; --red:#e0524d; --highlight:#fff3c4;
   --font-scale:1;
+  /* Corner tools scale with the viewport so Chrome "Desktop site" mode
+     on a phone (~980px CSS width squeezed onto a ~390px screen) does not
+     shrink them back to invisible. Base: 56px on mobile, ~63px at 1440.
+     Coarse-pointer wide screens (desktop-mode phone / tablet) get a much
+     larger size below. */
+  --corner-size:clamp(56px,4.4vw,64px);
+  --corner-offset:14px;
+  --corner-gap:10px;
   --subj:#ef6355; --subj2:#ef6355;
   --subj-ink:color-mix(in srgb,var(--subj) 76%,#2b2118);
 }
@@ -60,14 +68,26 @@ img{max-width:100%}
    + strong border/shadow so they read on the brown hero, cream pages,
    and dark theme alike. */
 .corner-settings{
-  position:fixed;top:14px;left:14px;z-index:80;
-  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  position:fixed;top:var(--corner-offset);left:var(--corner-offset);z-index:80;
+  width:var(--corner-size);height:var(--corner-size);border-radius:50%;display:grid;place-items:center;
   color:#2b2118;background:var(--yellow);text-decoration:none;
-  border:2px solid #b97f14;
+  border:clamp(2px,.28vw,3px) solid #b97f14;
   box-shadow:0 8px 22px rgba(36,26,18,.42),inset 0 1px 0 rgba(255,255,255,.55);
   transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
 }
-.corner-settings svg{stroke-width:2.4}
+.corner-settings svg{stroke-width:2.4;width:52%;height:52%}
+/* Touch device reporting a wide viewport = Chrome "Desktop site" on a
+   phone (or a tablet): 56 CSS px renders at ~22 physical px there, so
+   scale up with vw — 980px wide => ~103px buttons (~41 physical px on
+   the phone), capped so they never get absurd. Real desktops (fine
+   pointer) keep the base clamp above. */
+@media (pointer:coarse) and (min-width:641px){
+  :root{
+    --corner-size:clamp(80px,10.5vw,104px);
+    --corner-offset:clamp(16px,1.8vw,22px);
+    --corner-gap:clamp(12px,1.5vw,16px);
+  }
+}
 .corner-settings:hover{
   background:var(--gold);transform:translateY(-2px) scale(1.04);
   box-shadow:0 12px 28px rgba(36,26,18,.48),inset 0 1px 0 rgba(255,255,255,.55);
@@ -233,8 +253,8 @@ img{max-width:100%}
 /* ================= SUBJECT / CREAM PAGES (frame-015/018) ================= */
 .page{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4.5vw,56px) 80px}
 .page-narrow{max-width:880px;margin:0 auto;padding:0 clamp(18px,4.5vw,40px) 80px}
-/* top padding clears the fixed 56px corner tools (top:14 + 56 = 70) */
-.subject-top{position:relative;padding-top:88px}
+/* top padding clears the fixed corner tools at any scaled size */
+.subject-top{position:relative;padding-top:calc(var(--corner-offset) + var(--corner-size) + 18px)}
 .subject-top::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
   width:100vw;height:5px;background:var(--subj)}
 .back-corner{
@@ -573,11 +593,16 @@ details.qa p{margin:0 0 16px;line-height:1.95;color:var(--text)}
 /* ================= SEARCH / FAVORITES / NOTES (frozen style) ================= */
 /* corner cluster: gear stays top-left, search/star/note beside it */
 .corner-tools{
-  position:fixed;top:14px;left:14px;z-index:80;
-  display:flex;gap:10px;direction:ltr;
+  position:fixed;top:var(--corner-offset);left:var(--corner-offset);z-index:80;
+  display:flex;gap:var(--corner-gap);direction:ltr;
 }
 .corner-tools .corner-settings{position:static;flex:none}
 .corner-settings:focus-visible{outline:3px solid #2b2118;outline-offset:3px}
+/* enlarged coarse-pointer corner tools: keep page tops clear of them */
+@media (pointer:coarse) and (min-width:641px){
+  .home-one{padding-top:calc(var(--corner-offset) + var(--corner-size) + 16px)}
+  .page,.page-narrow{padding-top:calc(var(--corner-offset) + var(--corner-size) + 18px)!important}
+}
 
 .search-box{
   display:flex;align-items:center;gap:10px;
