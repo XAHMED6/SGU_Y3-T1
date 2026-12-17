@@ -1,0 +1,647 @@
+{
+  "cs301": {
+    "playlist": {
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+      "title": "Operating System",
+      "channel": "Neso Academy"
+    },
+    "lessons": [
+      {
+        "index": 0,
+        "title": "Lecture 1: Course Introduction and Operating Systems",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=vBURTt97EkA",
+          "title": "Introduction to Operating Systems",
+          "channel": "Neso Academy",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 1,
+        "title": "Lecture 2: What Is an Operating System? Interrupts and OS Roles",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=VjPgYcQqqN0",
+          "title": "Basics of OS (Computer System Operation)",
+          "channel": "Neso Academy",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 2,
+        "title": "Lectures 3-4: Process Management",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=OrM7nZcxXZU",
+          "title": "Process Management (Processes and Threads)",
+          "channel": "Neso Academy",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 3,
+        "title": "Lectures 5-6: CPU Scheduling",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=EWkQl0n0w5M",
+          "title": "Introduction to CPU Scheduling",
+          "channel": "Neso Academy",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 4,
+        "title": "Lectures 7-8: Communication Models and Threads",
+        "video": null,
+        "fallback": "playlist",
+        "searchUrl": null
+      },
+      {
+        "index": 5,
+        "title": "Threads Lecture",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=LOfGJcVnvAk",
+          "title": "Introduction to Threads",
+          "channel": "Neso Academy",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 6,
+        "title": "Lectures 9-10: Memory Management",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=6c-mOFZwP_8",
+          "title": "L-5.9: What is Paging | Memory management |  Operating System",
+          "channel": "Gate Smashers",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 7,
+        "title": "Lectures 11-12: Virtual Memory",
+        "video": null,
+        "fallback": "playlist",
+        "searchUrl": null
+      },
+      {
+        "index": 8,
+        "title": "Chapters 2-4 Questions and Answers (Question Bank)",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=L80DakYu4uw",
+          "title": "L-5.11: Question Explanation on Paging | Memory Management | Operating System",
+          "channel": "Gate Smashers",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 9,
+        "title": "Test Bank",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=20Nwgp6CZcs",
+          "title": "Lec-1: Top 13 important questions(Operating System) | Rajasthan Computer Instructor Exam",
+          "channel": "Gate Smashers",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      }
+    ]
+  },
+  "cs302": {
+    "playlist": {
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHGhOHV-nwb0HR5US5GFKFI",
+      "title": "Artificial Intelligence (Complete Playlist)",
+      "channel": "Gate Smashers"
+    },
+    "lessons": [
+      {
+        "index": 0,
+        "title": "Lecture 1: Introduction to Artificial Intelligence",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=s-s9ilkMVj8",
+          "title": "Lec-3: What is Artificial Intelligence | Learn AI with Real Life Examples | Can Machine Think??",
+          "channel": "Gate Smashers",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 1,
+        "title": "Lecture 2: Intelligent Agents",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=KZFfbebQPAU",
+          "title": "Lec-29: Simple Reflex Agent in Artificial Intelligence with Example | Artificial Intelligence",
+          "channel": "Gate Smashers",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 2,
+        "title": "Lecture 3: Problem-Solving Agents",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=gZpUcsB9TFc",
+          "title": "Lec-5: Uninformed Vs Informed Search in Artificial Intelligence with Example",
+          "channel": "Gate Smashers",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 3,
+        "title": "Lecture 4: Uninformed Search Strategies",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=qul0f79gxGs",
+          "title": "Lec-7: Breadth First Search (BFS) with example | Uninformed Search | Artificial Intelligence",
+          "channel": "Gate Smashers",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 4,
+        "title": "Lecture 5: Informed (Heuristic) Search",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=5F9YzkpnaRw",
+          "title": "Lec-15: What is Heuristic in AI | Why we use Heuristic | How to Calculate Heuristic | Must Watch",
+          "channel": "Gate Smashers",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 5,
+        "title": "Lecture 6: Local Search and Optimization",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=oSdPmxRCWws",
+          "title": "Hill Climbing Algorithm & Artificial Intelligence - Computerphile",
+          "channel": "Computerphile",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 6,
+        "title": "Lecture 7: Constraint Satisfaction Problems (CSP)",
+        "video": null,
+        "fallback": "playlist",
+        "searchUrl": null
+      },
+      {
+        "index": 7,
+        "title": "Lecture 8: Introduction to Neural Networks",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+          "title": "But what is a neural network? | Deep learning chapter 1",
+          "channel": "3Blue1Brown",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 8,
+        "title": "Lecture 9: MLP, CNN and Deep Learning",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=HGwBXDKFk9I",
+          "title": "Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)",
+          "channel": "StatQuest with Josh Starmer",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      }
+    ]
+  },
+  "cs303": {
+    "playlist": {
+      "url": "https://www.youtube.com/playlist?list=PLQkwcJG4YTCSpJ2NLhDTHhi6XBNfk9WiC",
+      "title": "Jetpack Compose",
+      "channel": "Philipp Lackner"
+    },
+    "lessons": [
+      {
+        "index": 0,
+        "title": "Lecture 1: Course Organization & Introduction to Mobile App Programming",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=AhUL5tHF3uc",
+          "title": "The FULL Beginner to Pro Roadmap for Android Development in 2023",
+          "channel": "Philipp Lackner",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 1,
+        "title": "Lecture 2: Android and Kotlin Foundation",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=F9UC9DY-vIU",
+          "title": "Kotlin Course - Tutorial for Beginners",
+          "channel": "freeCodeCamp.org",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 2,
+        "title": "Lecture 3: Advanced Kotlin (incl. Part 1)",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=EExSSotojVI",
+          "title": "Learn Kotlin Programming – Full Course for Beginners",
+          "channel": "freeCodeCamp.org",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 3,
+        "title": "Lecture 4: Concurrency and Coroutines",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=ShNhJ3wMpvQ",
+          "title": "WHAT IS A COROUTINE? - Kotlin Coroutines",
+          "channel": "Philipp Lackner",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 4,
+        "title": "Lecture 5: Mobile App Fundamentals",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=SJw3Nu_h8kk",
+          "title": "Activities & the Activity Lifecycle - Android Basics 2023",
+          "channel": "Philipp Lackner",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 5,
+        "title": "Lecture 6: Building the UI with Jetpack Compose",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=6_wK_Ud8--0",
+          "title": "The Jetpack Compose Beginner Crash Course 💻  (Android Studio Tutorial)",
+          "channel": "Philipp Lackner",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 6,
+        "title": "Kotlin Lab 1: Kotlin Basics",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=F9UC9DY-vIU",
+          "title": "Kotlin Course - Tutorial for Beginners",
+          "channel": "freeCodeCamp.org",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 7,
+        "title": "Kotlin Lab 2: Loops, Ranges, Arrays & Lists",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=5flXf8nuq60",
+          "title": "Kotlin Crash Course",
+          "channel": "Traversy Media",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 8,
+        "title": "Kotlin Lab 3: Functions, Lambdas & Null Safety",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=5flXf8nuq60",
+          "title": "Kotlin Crash Course",
+          "channel": "Traversy Media",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 9,
+        "title": "Kotlin Lab 4: Classes & Objects (OOP)",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=EExSSotojVI",
+          "title": "Learn Kotlin Programming – Full Course for Beginners",
+          "channel": "freeCodeCamp.org",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 10,
+        "title": "Kotlin Lab 5: Android & Compose Basics — Temperature Converter",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=6_wK_Ud8--0",
+          "title": "The Jetpack Compose Beginner Crash Course 💻  (Android Studio Tutorial)",
+          "channel": "Philipp Lackner",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 11,
+        "title": "Kotlin Lab 6: Advanced Kotlin & Coroutines — User Loader",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=yc_WfBp-PdE",
+          "title": "Suspend Functions - Kotlin Coroutines",
+          "channel": "Philipp Lackner",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 12,
+        "title": "Kotlin Lab 7: Material 3 Themes — Theme Switcher",
+        "video": null,
+        "fallback": "playlist",
+        "searchUrl": null
+      },
+      {
+        "index": 13,
+        "title": "Kotlin Lab 8: ViewModel & StateFlow — Student Grade Manager",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=6Jc6-INantQ",
+          "title": "StateFlow vs. Flow vs. SharedFlow vs. LiveData... When to Use What?! - Android Studio Tutorial",
+          "channel": "Philipp Lackner",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 14,
+        "title": "Kotlin Lab 9: MVVM + Repository + JSON — Student List",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=A7CGcFjQQtQ",
+          "title": "How to Make a CRUD Todo List App - Full MVVM Beginner Guide - Android Studio Tutorial",
+          "channel": "Philipp Lackner",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      }
+    ]
+  },
+  "cs304": {
+    "playlist": {
+      "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEed7SKZBnC6ypFDWYLRvB2",
+      "title": "Software Engineering",
+      "channel": "Gate Smashers"
+    },
+    "lessons": [
+      {
+        "index": 0,
+        "title": "Lecture 00: Course Information and CS304 Roadmap",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=PMnmSSApTWY",
+          "title": "مقدمة في هندسة البرمجيات 1 - تعريفات و مصطلحات و أمثلة و أخلاقيات المهنة",
+          "channel": "Mohamed Almadhoun",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 1,
+        "title": "Chapter 1: Introduction to Software Engineering",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=PMnmSSApTWY",
+          "title": "مقدمة في هندسة البرمجيات 1 - تعريفات و مصطلحات و أمثلة و أخلاقيات المهنة",
+          "channel": "Mohamed Almadhoun",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 2,
+        "title": "Chapter 2: Software Processes",
+        "video": null,
+        "fallback": "playlist",
+        "searchUrl": null
+      },
+      {
+        "index": 3,
+        "title": "Chapter 3: Agile Software Development (XP and Scrum)",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=t2aq7HYUxf8",
+          "title": "Agile Fundamentals with 59 Seconds Agile",
+          "channel": "59 Seconds Agile",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 4,
+        "title": "Chapter 4: Requirements Engineering",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=JNLRXczA9Y0",
+          "title": "Software Requirements | Requirement Engineering | Feasibility Study, Elicitation, SRS, Validation",
+          "channel": "Gate Smashers",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 5,
+        "title": "Chapter 6: Architectural Design",
+        "video": null,
+        "fallback": "playlist",
+        "searchUrl": null
+      },
+      {
+        "index": 6,
+        "title": "Chapter 7: Software Testing",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=T0TynxN77oY",
+          "title": "Types of Testing in Software Engineering | Levels of Testing",
+          "channel": "Gate Smashers",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 7,
+        "title": "Chapter 9: Software Evolution and Risk Management",
+        "video": null,
+        "fallback": "playlist",
+        "searchUrl": null
+      },
+      {
+        "index": 8,
+        "title": "Essay Question Bank: All Questions with Model Answers",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=43Ab_Tr9gAs",
+          "title": "Software Engineering Interview Questions and Answers - Part I",
+          "channel": "CareerRide",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      }
+    ]
+  },
+  "cs412": {
+    "playlist": {
+      "url": "https://www.youtube.com/playlist?list=PLuuNv043RqhFaOGWUCZN_MoI_k2zQUU4T",
+      "title": "Automata and Language Theory",
+      "channel": "Mahmoud Essam"
+    },
+    "lessons": [
+      {
+        "index": 0,
+        "title": "Lecture 1: Automata Theory",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=M719mnPH5jA",
+          "title": "Lecture 1 -  Theory of Computation  in Arabic - Introduction",
+          "channel": "Programming Secrets",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 1,
+        "title": "Lecture 2: Formal Languages",
+        "video": null,
+        "fallback": "playlist",
+        "searchUrl": null
+      },
+      {
+        "index": 2,
+        "title": "Lecture 3: Deterministic Finite Automata (DFA)",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=19ygGQqolGI",
+          "title": "Introduction to Deterministic Finite Automata (DFA)",
+          "channel": "Neso Academy",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 3,
+        "title": "Lecture 4: Nondeterministic Finite Automata (NFA & NFA-ε)",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=Inrr3Ex7cc4",
+          "title": "Introduction to Non-Deterministic Finite Automata (NFA)",
+          "channel": "Neso Academy",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 4,
+        "title": "Lecture 5: Context-Free Grammar (CFG)",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=u4-rpIlV9NI",
+          "title": "Derivation Tree (Left & Right Derivation Trees)",
+          "channel": "Neso Academy",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 5,
+        "title": "Context-Free Languages and Grammars (CFL)",
+        "video": null,
+        "fallback": "playlist",
+        "searchUrl": null
+      },
+      {
+        "index": 6,
+        "title": "Pushdown Automata (PDA)",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=eY7fwj5jvC4",
+          "title": "Pushdown Automata (Graphical Notation)",
+          "channel": "Neso Academy",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      }
+    ]
+  },
+  "it312": {
+    "playlist": {
+      "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgLLlzdgiTUKULKJPYc0A4q",
+      "title": "Computer Organization & Architecture (COA)",
+      "channel": "Neso Academy"
+    },
+    "lessons": [
+      {
+        "index": 0,
+        "title": "Lectures 1-2: Introduction — Architecture vs Organization, Structure and Function",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=Ol8D69VKX2k",
+          "title": "Introduction to Computer Organization and Architecture (COA)",
+          "channel": "Neso Academy",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 1,
+        "title": "Lecture 3: Computer Evolution — ENIAC, von Neumann and the IAS Machine",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=nwDq4adJwzM",
+          "title": "Early Programming: Crash Course Computer Science #10",
+          "channel": "CrashCourse",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      },
+      {
+        "index": 2,
+        "title": "Lectures 4-5-6: Computer Evolution and Performance — IAS to Amdahl's Law and SPEC",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=gcadMpUXcXs",
+          "title": "OpenMP: Amdahl's Law",
+          "channel": "HPC Education",
+          "verified": true
+        },
+        "fallback": null,
+        "searchUrl": null
+      }
+    ]
+  }
+}
