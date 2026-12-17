@@ -9,7 +9,7 @@
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
     "export": "node scripts/export.mjs",
-    "export:pages": "node scripts/export.mjs /manhaj-next",
+    "export:pages": "node scripts/export.mjs /SGU_Y3-T1",
     "extract": "node scripts/extract-content.mjs",
     "pdfs": "node scripts/generate-pdfs.mjs"
   },
