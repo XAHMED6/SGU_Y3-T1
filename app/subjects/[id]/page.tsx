@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 import { subjects, getSubject, youtube } from '@/lib/content';
 import VideoEmbed from '@/components/VideoEmbed';
 import {
-  IconBook, IconCap, IconChevron, IconDoc, IconFlask, IconPencil,
-  IconPlay, IconStar, SUBJECT_ICONS,
+  IconBack, IconBook, IconCap, IconChevron, IconDoc, IconFlask,
+  IconPencil, IconPlay, IconStar, SUBJECT_ICONS,
 } from '@/components/Icons';
 
 export function generateStaticParams() { return subjects.map(s => ({ id: s.id })); }
@@ -26,13 +26,8 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
     items.length ? (
       <section>
         <div className="group-head">
-          <span className="g-ic" aria-hidden style={{
-            background: lab
-              ? 'linear-gradient(135deg,#0a84ff,#64d2ff)'
-              : `linear-gradient(135deg,${s.color},${s.color2})`,
-          }}>{lab ? <IconFlask size={20} /> : <IconCap size={20} />}</span>
-          <h2 className="title2">{title}</h2>
-          <span className="footnote">{items.length} {lab ? 'لاب' : 'محاضرة'}</span>
+          <h2>{title}</h2>
+          <span className="count">{items.length} {lab ? 'لاب' : 'محاضرة'}</span>
         </div>
         <div className="list" style={vars}>
           {items.map((l, i) => (
@@ -40,9 +35,9 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
               <span className={`lesson-num${lab ? ' lab' : ''}`} aria-hidden>{i + 1}</span>
               <span className="row-main">
                 <span className="row-title">{l.titleAr}</span>
-                <span className="row-sub">{l.titleEn} · {l.sections.length} أقسام شرح · {l.quiz.length} سؤال اختبار</span>
+                <span className="row-sub">{l.titleEn}</span>
               </span>
-              <span className={`chip ${lab ? 'lab' : 'lec'}`}>{lab ? 'لاب عملي' : 'محاضرة'}</span>
+              <span className="row-value">{l.quiz.length} سؤال</span>
               <span className="chev"><IconChevron /></span>
             </Link>
           ))}
@@ -52,48 +47,58 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
 
   return (
     <main>
-      <Link href="/" className="btn plain">→ كل المواد</Link>
-      <div className="card subject-hero rise" style={{ ...vars, marginTop: 8 }}>
-        <div className="subject-hero-top">
-          <span className="icon-tile" style={{ width: 68, height: 68, borderRadius: 20 }} aria-hidden>
-            <SubjectIcon size={34} />
+      <Link href="/#subjects" className="back-link"><IconBack />كل المواد</Link>
+      <header className="subject-hero rise" style={vars}>
+        <span className="hero-watermark" aria-hidden><SubjectIcon size={230} /></span>
+        <span className="art-icon" aria-hidden><SubjectIcon size={54} /></span>
+        <h1>{s.titleAr}</h1>
+        <p className="en">{s.code} · {s.titleEn}</p>
+        <div className="meta">
+          <span><IconCap size={16} />{lectures.length} محاضرة</span>
+          {labs.length > 0 && <span><IconFlask size={16} />{labs.length} لاب عملي</span>}
+          <span><IconPlay size={16} />{videos} فيديو شرح</span>
+          <span><IconStar size={16} />{important} سؤال مهم</span>
+        </div>
+      </header>
+
+      <div className="group-head"><h2>المادة كاملة</h2></div>
+      <div className="list">
+        <a className="list-row" href={`../../pdfs/${s.id}.pdf`} target="_blank" rel="noreferrer">
+          <span className="icon-square" style={{ background: '#ff3b30' }} aria-hidden><IconDoc size={18} /></span>
+          <span className="row-main">
+            <span className="row-title">ملف المادة PDF</span>
+            <span className="row-sub">معاد عمله بواجهة قراءة مريحة</span>
           </span>
-          <div>
-            <span className="code-pill ltr">{s.code}</span>
-            <h1 className="large-title" style={{ marginTop: 6 }}>{s.titleAr}</h1>
-            <p className="secondary" style={{ margin: '4px 0 0' }}>{s.titleEn}</p>
-          </div>
-        </div>
-        <div className="subject-stats">
-          <span className="chip"><IconCap size={15} />{lectures.length} محاضرة</span>
-          {labs.length > 0 && <span className="chip lab"><IconFlask size={15} />{labs.length} لاب عملي</span>}
-          <span className="chip"><IconPlay size={15} />{videos} فيديو شرح</span>
-          <span className="chip"><IconStar size={15} />{important} سؤال مهم</span>
-          <span className="chip"><IconPencil size={15} />{quiz} سؤال اختبار</span>
-        </div>
-        <div className="hero-actions">
-          <a className="btn" style={{ background: s.color }} href={`../../pdfs/${s.id}.pdf`} target="_blank" rel="noreferrer">
-            <IconDoc size={18} />ملف المادة PDF
-          </a>
-          <Link className="btn tinted" href={`/read/${s.id}`}><IconBook size={18} />قراءة المادة كاملة</Link>
-          <Link className="btn tinted" href={`/exams/${s.id}`}><IconPencil size={18} />اختبار المادة ({quiz})</Link>
-        </div>
+          <span className="chev"><IconChevron /></span>
+        </a>
+        <Link className="list-row" href={`/read/${s.id}`}>
+          <span className="icon-square" style={{ background: '#ff9500' }} aria-hidden><IconBook size={18} /></span>
+          <span className="row-main">
+            <span className="row-title">قراءة المادة كاملة</span>
+            <span className="row-sub">كل الدروس في صفحة قراءة واحدة</span>
+          </span>
+          <span className="chev"><IconChevron /></span>
+        </Link>
+        <Link className="list-row" href={`/exams/${s.id}`}>
+          <span className="icon-square" style={{ background: '#af52de' }} aria-hidden><IconPencil size={18} /></span>
+          <span className="row-main">
+            <span className="row-title">اختبار المادة الشامل</span>
+            <span className="row-sub">تصحيح فوري مع شرح ومراجعة للغلطات</span>
+          </span>
+          <span className="row-value">{quiz} سؤال</span>
+          <span className="chev"><IconChevron /></span>
+        </Link>
       </div>
 
       {yt?.playlist && (
         <section>
-          <div className="group-head">
-            <span className="g-ic" aria-hidden style={{ background: 'linear-gradient(135deg,#ff3b30,#ff6961)' }}>
-              <IconPlay size={20} />
-            </span>
-            <h2 className="title2">قائمة فيديوهات المادة</h2>
-          </div>
+          <div className="group-head"><h2>قائمة فيديوهات المادة</h2></div>
           <VideoEmbed video={yt.playlist} label="شاهد القائمة" />
         </section>
       )}
 
-      <Group title="المحاضرات" items={lectures} />
-      <Group title="اللابات العملية" items={labs} lab />
+      <Group title="المحاضرات — شرح نظري" items={lectures} />
+      <Group title="اللابات العملية — خطوات وكود ونتيجة" items={labs} lab />
     </main>
   );
 }

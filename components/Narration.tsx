@@ -13,6 +13,7 @@
 //     a clear Arabic notice + install guidance when no Arabic voice exists.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Diagram from './Diagram';
+import { IconAudio, IconFlask, IconNext, IconPause, IconPlay, IconPrev, IconSparkles, IconStop } from './Icons';
 import { flattenSections, type NarrSection } from '@/lib/narration';
 import type { LabGuide } from '@/lib/types';
 
@@ -279,16 +280,22 @@ export default function Narration({ subjectId, lectureIndex, color, sections, la
   return (
     <div ref={rootRef} style={{ '--narr-color': color } as React.CSSProperties}>
       <div className="narr-hero card">
-        <div>
-          <h2 className="title2">اسمع الشرح</h2>
+        <div className="narr-head">
+          <span className="icon-square" aria-hidden
+            style={{ background: 'linear-gradient(150deg,#bf5af2,#ff2d55)', width: 42, height: 42, borderRadius: 11 }}>
+            <IconAudio size={23} />
+          </span>
+          <div>
+          <h2 className="title3">اسمع الشرح</h2>
           <p className="secondary" style={{ margin: '6px 0 0', lineHeight: 1.7 }}>
             {lectureHasRecorded
               ? 'شرح صوتي مسجل بصوت بنت مصرية، والكلام بيتلون ويتحرك مع الصوت زي الفيديو.'
               : 'شرح صوتي بالعامية المصرية بصوت بنت، والكلام بيتلون ويتحرك مع الصوت زي الفيديو. دوس على أي جملة عشان تسمع من عندها.'}
           </p>
+          </div>
         </div>
         <button type="button" className="btn narr-listen" onClick={() => (status === 'playing' ? pause() : status === 'paused' ? resume() : play())}>
-          {status === 'playing' ? '⏸ إيقاف مؤقت' : status === 'paused' ? '▶ كمّل الاستماع' : '▶ اسمع الشرح'}
+          {status === 'playing' ? <><IconPause size={20} />إيقاف مؤقت</> : status === 'paused' ? <><IconPlay size={20} />كمّل الاستماع</> : <><IconPlay size={20} />اسمع الشرح</>}
         </button>
       </div>
       {notice && <div className="callout narr-notice" role="alert">{notice}</div>}
@@ -297,7 +304,7 @@ export default function Narration({ subjectId, lectureIndex, color, sections, la
         <h2 className="title1">الشرح المفصّل</h2>
         {lab && (
           <div className="callout" style={{ marginBottom: 20 }}>
-            <strong>🧪 دليل اللاب العملي</strong>
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><IconFlask size={19} />دليل اللاب العملي</strong>
             <p style={{ lineHeight: 1.85 }}><strong>الهدف:</strong> {lab.goal}</p>
             <p style={{ lineHeight: 1.85 }}><strong>الأدوات:</strong> {lab.tools}</p>
             <p style={{ lineHeight: 1.85 }}><strong>الناتج المتوقع:</strong> {lab.output}</p>
@@ -308,7 +315,7 @@ export default function Narration({ subjectId, lectureIndex, color, sections, la
           const cut = Math.min(sec.diagramAfter, sec.paragraphs.length);
           const para = (p: NarrSection['paragraphs'][number], j: number) => (
             <p key={j} className={p.kind !== 'p' ? `narr-callout narr-${p.kind}` : ''}>
-              {p.kind === 'trap' && <strong>⚠️ فخ امتحان: </strong>}
+              {p.kind === 'trap' && <strong>فخ امتحان: </strong>}
               {p.kind === 'example' && <strong>مثال: </strong>}
               {p.kind === 'note' && <strong>ملحوظة: </strong>}
               {p.sentences.map((sn) => renderSentence(sn, nextG()))}
@@ -342,7 +349,7 @@ export default function Narration({ subjectId, lectureIndex, color, sections, la
               )}
               {sec.enrichment && (
                 <div className="enrich">
-                  <span className="en-t">✦ إضافة تثري الشرح · ليست من ملف المحاضرة</span>
+                  <span className="en-t"><IconSparkles size={15} />إضافة تثري الشرح · ليست من ملف المحاضرة</span>
                   <p>{sec.enrichment.map((sn) => renderSentence(sn, nextG()))}</p>
                 </div>
               )}
@@ -369,14 +376,14 @@ export default function Narration({ subjectId, lectureIndex, color, sections, la
           </div>
           <div className="progress" aria-hidden="true"><i style={{ width: `${progress}%` }} /></div>
           <div className="narr-controls">
-            <button type="button" className="btn tinted narr-ic" onClick={() => jumpSection(-1)} aria-label="الجزء اللي فات">⏮</button>
+            <button type="button" className="btn tinted narr-ic" onClick={() => jumpSection(-1)} aria-label="الجزء اللي فات"><IconPrev size={22} /></button>
             <button type="button" className="btn narr-play"
               onClick={() => (status === 'playing' ? pause() : status === 'paused' ? resume() : play())}
               aria-label={status === 'playing' ? 'إيقاف مؤقت' : 'تشغيل'}>
-              {status === 'playing' ? '⏸' : '▶'}
+              {status === 'playing' ? <IconPause size={26} /> : <IconPlay size={26} />}
             </button>
-            <button type="button" className="btn tinted narr-ic" onClick={() => jumpSection(1)} aria-label="الجزء اللي جاي">⏭</button>
-            <button type="button" className="btn tinted narr-ic" onClick={stop} aria-label="وقف">⏹</button>
+            <button type="button" className="btn tinted narr-ic" onClick={() => jumpSection(1)} aria-label="الجزء اللي جاي"><IconNext size={22} /></button>
+            <button type="button" className="btn tinted narr-ic" onClick={stop} aria-label="وقف"><IconStop size={20} /></button>
             <label className="narr-speed">السرعة
               <select value={speed} onChange={(e) => changeSpeed(parseFloat(e.target.value))} aria-label="سرعة الصوت">
                 {[0.75, 1, 1.25, 1.5].map((v) => <option key={v} value={v}>{v}×</option>)}
