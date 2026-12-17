@@ -11,6 +11,8 @@ export function youtubeId(url: string) {
    the real YouTube player loads only when the student taps play. */
 export default function VideoEmbed({ video, label }: { video: VideoInfo; label: string }) {
   const [play, setPlay] = useState(false);
+  const [thumbOk, setThumbOk] = useState(true);
+  const [thumbLoaded, setThumbLoaded] = useState(false);
   const id = youtubeId(video.url);
   if (!id) return (
     <a className="btn tinted" href={video.url} target="_blank" rel="noreferrer">{label} على YouTube</a>
@@ -19,7 +21,7 @@ export default function VideoEmbed({ video, label }: { video: VideoInfo; label: 
     <button type="button" className="video-facade" onClick={() => setPlay(true)}
       aria-label={`تشغيل الفيديو: ${video.title}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} alt="" loading="lazy" />
+      {thumbOk && <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" onError={() => setThumbOk(false)} onLoad={() => setThumbLoaded(true)} style={{ opacity: thumbLoaded ? 1 : 0 }} />}
       <span className="video-shade" aria-hidden />
       <span className="video-play" aria-hidden>
         <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

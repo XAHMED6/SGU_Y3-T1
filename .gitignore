@@ -1,6 +1,12 @@
 node_modules/
 .next/
+out/
+screenshots/
 .references/
 *.log
 .venv-pdf/
 .pdf-build/
+tsconfig.tsbuildinfo
+data/content.json
+public/pdfs/*.pdf
+public/fonts/*.woff2

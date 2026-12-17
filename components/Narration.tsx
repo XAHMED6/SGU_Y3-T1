@@ -13,7 +13,7 @@
 //     a clear Arabic notice + install guidance when no Arabic voice exists.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Diagram from './Diagram';
-import { IconAudio, IconFlask, IconNext, IconPause, IconPlay, IconPrev, IconSparkles, IconStop } from './Icons';
+import { IconFlask, IconNext, IconPause, IconPlay, IconPrev, IconSparkles, IconStop } from './Icons';
 import { flattenSections, type NarrSection } from '@/lib/narration';
 import type { LabGuide } from '@/lib/types';
 
@@ -279,14 +279,10 @@ export default function Narration({ subjectId, lectureIndex, color, sections, la
 
   return (
     <div ref={rootRef} style={{ '--narr-color': color } as React.CSSProperties}>
-      <div className="narr-hero card">
+      <div className="narr-hero">
         <div className="narr-head">
-          <span className="icon-square" aria-hidden
-            style={{ background: 'linear-gradient(150deg,#bf5af2,#ff2d55)', width: 42, height: 42, borderRadius: 11 }}>
-            <IconAudio size={23} />
-          </span>
           <div>
-          <h2 className="title3">اسمع الشرح</h2>
+          <h2>اسمع الشرح</h2>
           <p className="secondary" style={{ margin: '6px 0 0', lineHeight: 1.7 }}>
             {lectureHasRecorded
               ? 'شرح صوتي مسجل بصوت بنت مصرية، والكلام بيتلون ويتحرك مع الصوت زي الفيديو.'
@@ -301,7 +297,7 @@ export default function Narration({ subjectId, lectureIndex, color, sections, la
       {notice && <div className="callout narr-notice" role="alert">{notice}</div>}
 
       <article className="explanation">
-        <h2 className="title1">الشرح المفصّل</h2>
+        <h2>الشرح المفصّل</h2>
         {lab && (
           <div className="callout" style={{ marginBottom: 20 }}>
             <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><IconFlask size={19} />دليل اللاب العملي</strong>

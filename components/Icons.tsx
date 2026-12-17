@@ -5,7 +5,7 @@ import {
   CircuitBoard, Contrast, Cpu, FileText, FlaskConical, Globe, GraduationCap,
   Headphones, House, Layers, LibraryBig, ListChecks, Moon, Pause, PencilLine,
   Play, Search, Settings, SkipBack, SkipForward, Smartphone, Sparkles, Square,
-  Star, Sun, Type, type LucideIcon,
+  Star, Sun, Trophy, Type, type LucideIcon,
 } from 'lucide-react';
 
 type P = { size?: number; className?: string; filled?: boolean };
@@ -44,6 +44,7 @@ export const IconType = wrap(Type);
 export const IconSun = wrap(Sun);
 export const IconMoon = wrap(Moon);
 export const IconAppearance = wrap(Contrast);
+export const IconTrophy = wrap(Trophy);
 export const IconCpu = wrap(Cpu, 28);
 export const IconBrain = wrap(Brain, 28);
 export const IconPhone = wrap(Smartphone, 28);

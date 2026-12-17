@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { subjects, getSubject } from '@/lib/content';
 import Quiz from '@/components/Quiz';
-import { IconBack, IconCap, IconChevron, IconFlask } from '@/components/Icons';
+import { arNum } from '@/lib/arnum';
 
 export function generateStaticParams() { return subjects.map(s => ({ id: s.id })); }
 
@@ -11,33 +11,44 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
   const s = getSubject(id);
   if (!s) notFound();
   const all = s.lectures.flatMap(l => l.quiz);
-  return (
-    <main className="reading">
-      <Link href="/exams" className="back-link"><IconBack />الاختبارات</Link>
-      <div className="rise">
-        <h1 className="large-title" style={{ marginTop: 8 }}>اختبار {s.titleAr}</h1>
-        <p className="secondary" style={{ marginTop: 6 }}>
-          اختبار شامل للمادة · {all.length} سؤال · تصحيح فوري مع شرح ومراجعة للغلطات
-        </p>
-      </div>
-      <div style={{ marginTop: 22 }}>
-        <Quiz questions={all} title={`اختبار ${s.titleAr} الشامل`} />
-      </div>
-      <div className="group-head"><h2>اختبار كل درس لوحده</h2></div>
-      <div className="list" style={{ ['--subj' as any]: s.color }}>
-        {s.lectures.map(l => (
-          <Link key={l.index} className="list-row" href={`/subjects/${s.id}/lessons/${l.index}`}>
-            <span className={`lesson-num${l.kind === 'lab' ? ' lab' : ''}`} aria-hidden>
-              {l.kind === 'lab' ? <IconFlask size={19} /> : <IconCap size={19} />}
-            </span>
-            <span className="row-main">
-              <span className="row-title">{l.titleAr}</span>
-              <span className="row-sub">{l.kind === 'lab' ? 'لاب عملي' : 'محاضرة'} · {l.quiz.length} سؤال</span>
-            </span>
-            <span className="chev"><IconChevron /></span>
+  const lectures = s.lectures.filter(l => l.kind === 'lecture');
+  const labs = s.lectures.filter(l => l.kind === 'lab');
+  const vars = { ['--subj' as any]: s.color } as React.CSSProperties;
+
+  const Rows = ({ title, items }: { title: string; items: typeof lectures }) =>
+    items.length ? (
+      <section aria-label={title}>
+        <h2 className="rows-head">{title}</h2>
+        {items.map(l => (
+          <Link key={l.index} className="plain-row" href={`/subjects/${s.id}/lessons/${l.index}#test`}>
+            <span className="row-name">{l.titleAr}</span>
+            <span className="row-meta">{arNum(l.quiz.length)} سؤال</span>
           </Link>
         ))}
-      </div>
+      </section>
+    ) : null;
+
+  return (
+    <main className="page-narrow subject-top" style={vars}>
+      <Link href="/exams" className="back-corner">الاختبارات</Link>
+      <header className="subject-head">
+        <h1 className="subject-title">امتحان {s.titleAr}</h1>
+        <p className="subject-sub">
+          امتحان شامل للمادة كلها — {arNum(all.length)} سؤال، تصحيح فوري مع شرح
+          ومراجعة للغلطات، وكل مرة ترتيب الأسئلة بيتغير.
+        </p>
+      </header>
+
+      <Quiz questions={all} title={`امتحان ${s.titleAr} الشامل`} />
+
+      <Rows title="اختبار كل محاضرة لوحدها" items={lectures} />
+      <Rows title="اختبار كل لاب لوحده" items={labs} />
+
+      <p style={{ marginTop: 40 }}>
+        <Link href={`/subjects/${s.id}`} style={{ color: 'var(--subj-ink)', fontWeight: 700, textDecoration: 'none' }}>
+          ارجع للمادة ودروسها
+        </Link>
+      </p>
     </main>
   );
 }

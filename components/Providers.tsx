@@ -5,7 +5,7 @@ type Lang = 'ar' | 'en';
 export type ThemePref = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 
-const THEME_BG: Record<ResolvedTheme, string> = { light: '#f2f2f7', dark: '#000000' };
+const THEME_BG: Record<ResolvedTheme, string> = { light: '#f7f3ea', dark: '#241a12' };
 
 function resolveTheme(pref: ThemePref): ResolvedTheme {
   if (pref === 'light' || pref === 'dark') return pref;

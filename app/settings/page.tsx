@@ -1,74 +1,79 @@
 'use client';
+import Link from 'next/link';
 import { useSettings, type ThemePref } from '@/components/Providers';
-import { IconAppearance, IconGlobe, IconMoon, IconSun, IconType } from '@/components/Icons';
 
 export default function Settings() {
   const { lang, setLang, font, setFont, theme, setTheme } = useSettings();
   const ar = lang === 'ar';
-  const appearances: { value: ThemePref; label: string; Icon: typeof IconSun }[] = [
-    { value: 'light', label: ar ? 'فاتح' : 'Light', Icon: IconSun },
-    { value: 'dark', label: ar ? 'داكن' : 'Dark', Icon: IconMoon },
-    { value: 'system', label: ar ? 'حسب الجهاز' : 'System', Icon: IconAppearance },
+  const appearances: { value: ThemePref; label: string }[] = [
+    { value: 'light', label: ar ? 'فاتح' : 'Light' },
+    { value: 'dark', label: ar ? 'داكن' : 'Dark' },
+    { value: 'system', label: ar ? 'حسب الجهاز' : 'System' },
   ];
   return (
-    <main className="reading">
-      <div className="rise">
-        <p className="eyebrow">{ar ? 'تفضيلاتك محفوظة على الجهاز ده' : 'Saved on this device'}</p>
-        <h1 className="large-title">{ar ? 'الإعدادات' : 'Settings'}</h1>
-      </div>
-      <div className="list" style={{ marginTop: 22 }}>
-        <div className="list-row appearance-row">
-          <span className="icon-square" style={{ background: 'linear-gradient(150deg,#636366,#1c1c1e)' }} aria-hidden><IconAppearance size={18} /></span>
-          <span className="row-main">
-            <span className="row-title">{ar ? 'المظهر' : 'Appearance'}</span>
-            <span className="row-sub">
-              {ar ? 'فاتح أو داكن، أو يتبع إعدادات جهازك' : 'Light, dark, or follow your device'}
-            </span>
-          </span>
+    <main className="page-narrow" style={{ paddingTop: 44 }}>
+      <Link href="/#subjects" className="back-corner" style={{ position: 'static' }}>
+        {ar ? 'كل المواد' : 'All subjects'}
+      </Link>
+      <h1 className="subject-title" style={{ color: 'var(--text)', marginTop: 14 }}>
+        {ar ? 'الإعدادات' : 'Settings'}
+      </h1>
+      <p className="subject-sub">
+        {ar ? 'تفضيلاتك محفوظة على الجهاز ده وبتتطبق فورًا.' : 'Your preferences are saved on this device and apply immediately.'}
+      </p>
+
+      <div style={{ marginTop: 20 }}>
+        <div className="setting-row">
+          <div>
+            <h3>{ar ? 'المظهر' : 'Appearance'}</h3>
+            <p>{ar ? 'فاتح أو داكن، أو يتبع إعدادات جهازك' : 'Light, dark, or follow your device'}</p>
+          </div>
           <span className="segmented" role="group" aria-label={ar ? 'المظهر' : 'Appearance'}>
-            {appearances.map(({ value, label, Icon }) => (
-              <button
-                key={value}
-                type="button"
-                className={theme === value ? 'active' : ''}
-                aria-pressed={theme === value}
-                onClick={() => setTheme(value)}
-              >
-                <Icon size={18} />{label}
-              </button>
+            {appearances.map(({ value, label }) => (
+              <button key={value} type="button" className={theme === value ? 'active' : ''}
+                aria-pressed={theme === value} onClick={() => setTheme(value)}>{label}</button>
             ))}
           </span>
         </div>
-        <div className="list-row appearance-row">
-          <span className="icon-square" style={{ background: '#007aff' }} aria-hidden><IconGlobe size={18} /></span>
-          <span className="row-main">
-            <span className="row-title">{ar ? 'اللغة' : 'Language'}</span>
-            <span className="row-sub">{ar ? 'لغة الواجهة، الشرح نفسه بالعربي' : 'Interface language; explanations stay in Arabic'}</span>
-          </span>
-          <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button className={lang === 'ar' ? 'btn' : 'btn tinted'} onClick={() => setLang('ar')}>العربية</button>
-            <button className={lang === 'en' ? 'btn' : 'btn tinted'} onClick={() => setLang('en')}>English</button>
+
+        <div className="setting-row">
+          <div>
+            <h3>{ar ? 'اللغة' : 'Language'}</h3>
+            <p>{ar ? 'لغة الواجهة، الشرح نفسه بالعربي' : 'Interface language; explanations stay in Arabic'}</p>
+          </div>
+          <span className="segmented" role="group" aria-label={ar ? 'اللغة' : 'Language'}>
+            <button type="button" className={lang === 'ar' ? 'active' : ''}
+              aria-pressed={lang === 'ar'} onClick={() => setLang('ar')}>العربية</button>
+            <button type="button" className={lang === 'en' ? 'active' : ''}
+              aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button>
           </span>
         </div>
-        <div className="list-row appearance-row">
-          <span className="icon-square" style={{ background: '#ff9500' }} aria-hidden><IconType size={18} /></span>
-          <span className="row-main">
-            <span className="row-title">{ar ? 'حجم الخط' : 'Font size'}</span>
-            <span className="row-sub">{ar ? 'كبّر أو صغّر خط القراءة' : 'Make reading text bigger or smaller'}</span>
-          </span>
+
+        <div className="setting-row">
+          <div>
+            <h3>{ar ? 'حجم الخط' : 'Font size'}</h3>
+            <p>{ar ? 'كبّر أو صغّر خط القراءة' : 'Make reading text bigger or smaller'}</p>
+          </div>
           <span style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <button className="btn tinted" aria-label="Decrease font" onClick={() => setFont(font - .05)}>A−</button>
-            <span className="headline" style={{ minWidth: 52, textAlign: 'center' }}>{Math.round(font * 100)}%</span>
-            <button className="btn tinted" aria-label="Increase font" onClick={() => setFont(font + .05)}>A+</button>
-            <button className="btn plain" onClick={() => setFont(1)}>{ar ? 'إعادة ضبط' : 'Reset'}</button>
+            <button type="button" className="btn tinted" aria-label="Decrease font"
+              onClick={() => setFont(font - .05)}>A−</button>
+            <span className="row-value" style={{ minWidth: 52, textAlign: 'center' }}>
+              {Math.round(font * 100)}%
+            </span>
+            <button type="button" className="btn tinted" aria-label="Increase font"
+              onClick={() => setFont(font + .05)}>A+</button>
+            <button type="button" className="btn plain" onClick={() => setFont(1)}>
+              {ar ? 'إعادة ضبط' : 'Reset'}
+            </button>
           </span>
         </div>
       </div>
-      <p className="footnote" style={{ marginTop: 16, lineHeight: 1.8 }}>
-        {ar
-          ? 'اختيار المظهر بيتحفظ على الجهاز ده وبيتطبق على الموقع كله فورًا. وفي زرار سريع فوق للتبديل بين الفاتح والداكن في أي وقت.'
-          : 'Your appearance choice is saved on this device and applies across the whole site immediately. There is also a quick toggle at the top to switch between light and dark any time.'}
-      </p>
+
+      <nav style={{ marginTop: 36, display: 'flex', gap: 26, flexWrap: 'wrap' }} aria-label="روابط">
+        <Link href="/#subjects" style={{ fontWeight: 700, textDecoration: 'none' }}>{ar ? 'المواد' : 'Subjects'}</Link>
+        <Link href="/exams" style={{ fontWeight: 700, textDecoration: 'none' }}>{ar ? 'الاختبارات' : 'Exams'}</Link>
+        <Link href="/" style={{ fontWeight: 700, textDecoration: 'none' }}>{ar ? 'الرئيسية' : 'Home'}</Link>
+      </nav>
     </main>
   );
 }
