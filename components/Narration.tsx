@@ -13,6 +13,7 @@
 //     a clear Arabic notice + install guidance when no Arabic voice exists.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Diagram from './Diagram';
+import { FavoriteButton, SectionNote } from './Personal';
 import { IconFlask, IconNext, IconPause, IconPlay, IconPrev, IconSparkles, IconStop } from './Icons';
 import { flattenSections, type NarrSection } from '@/lib/narration';
 import type { LabGuide } from '@/lib/types';
@@ -34,8 +35,9 @@ function voiceScore(v: SpeechSynthesisVoice): number {
 }
 const stripMd = (t: string) => t.replace(/\*\*/g, '').replace(/`/g, '');
 
-export default function Narration({ subjectId, lectureIndex, color, sections, lab }: {
-  subjectId: string; lectureIndex: number; color: string; sections: NarrSection[];
+export default function Narration({ subjectId, subjectTitle, lessonTitle, lectureIndex, color, sections, lab }: {
+  subjectId: string; subjectTitle: string; lessonTitle: string;
+  lectureIndex: number; color: string; sections: NarrSection[];
   lab?: LabGuide | null;
 }) {
   const flat = useMemo(() => flattenSections(sections), [sections]);
@@ -318,8 +320,14 @@ export default function Narration({ subjectId, lectureIndex, color, sections, la
             </p>
           );
           return (
-            <section key={i} data-sec={i} className={i === curSec ? 'narr-sec-active' : ''}>
-              <h3>{i + 1}. {renderSentence(sec.titleSentence, titleG)}</h3>
+            <section key={i} id={`sec-${i}`} data-sec={i} className={i === curSec ? 'narr-sec-active' : ''}>
+              <h3 className="sec-head">
+                <span>{i + 1}. {renderSentence(sec.titleSentence, titleG)}</span>
+                <FavoriteButton meta={{
+                  subjectId, subjectTitle, color, lessonIndex: lectureIndex,
+                  lessonTitle, sectionIndex: i, sectionTitle: sec.title,
+                }} />
+              </h3>
               {sec.paragraphs.slice(0, cut).map(para)}
               <Diagram text={`${sec.title} ${sec.paragraphs[0]?.sentences[0]?.display ?? ''}`}
                 color={color} caption={`رسم توضيحي: ${sec.title}`} />
@@ -354,6 +362,10 @@ export default function Narration({ subjectId, lectureIndex, color, sections, la
                   <ul>{sec.points.map((p, j) => <li key={j} style={{ lineHeight: 1.8 }}>{stripMd(p)}</li>)}</ul>
                 </div>
               )}
+              <SectionNote meta={{
+                subjectId, subjectTitle, color, lessonIndex: lectureIndex,
+                lessonTitle, sectionIndex: i, sectionTitle: sec.title,
+              }} />
             </section>
           );
         })}

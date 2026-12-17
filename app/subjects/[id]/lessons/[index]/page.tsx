@@ -56,7 +56,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           href: `${FILES_BASE}${s.id}/${f.dest}`,
         }))}
         summaryPdf={((l as any).summaryPdf ?? null) as { ar?: string; bi?: string; en?: string } | null}
-        remadePdfHref={`../../../../pdfs/${s.id}.pdf`}
+        remadePdfHref={`/pdfs/${s.id}.pdf`}
         video={video}
         videoIsLesson={Boolean(yt?.video)}
         searchUrl={yt?.searchUrl}

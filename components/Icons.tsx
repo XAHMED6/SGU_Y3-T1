@@ -4,8 +4,8 @@ import {
   AudioLines, BookOpen, Braces, Brain, ChevronLeft, ChevronRight, CircleCheck,
   CircuitBoard, Contrast, Cpu, FileText, FlaskConical, Globe, GraduationCap,
   Headphones, House, Layers, LibraryBig, ListChecks, Moon, Pause, PencilLine,
-  Play, Search, Settings, SkipBack, SkipForward, Smartphone, Sparkles, Square,
-  Star, Sun, Trophy, Type, type LucideIcon,
+  NotebookPen, Play, Search, Settings, SkipBack, SkipForward, Smartphone, Sparkles, Square,
+  Star, Sun, Trash2, Trophy, Type, type LucideIcon,
 } from 'lucide-react';
 
 type P = { size?: number; className?: string; filled?: boolean };
@@ -34,6 +34,8 @@ export const IconBack = wrap(ChevronRight, 20); /* back in RTL */
 export const IconCap = wrap(GraduationCap);
 export const IconFlask = wrap(FlaskConical);
 export const IconStar = wrap(Star);
+export const IconNote = wrap(NotebookPen);
+export const IconTrash = wrap(Trash2);
 export const IconHeadphones = wrap(Headphones);
 export const IconAudio = wrap(AudioLines);
 export const IconSparkles = wrap(Sparkles);

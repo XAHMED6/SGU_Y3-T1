@@ -1,7 +1,7 @@
 import './globals.css';
 import Providers from '@/components/Providers';
 import Link from 'next/link';
-import { IconGear } from '@/components/Icons';
+import { IconGear, IconNote, IconSearch, IconStar } from '@/components/Icons';
 
 export const metadata = {
   title: 'شرح منهج الجامعة في 7 أيام',
@@ -41,9 +41,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Providers>
           {children}
-          <Link href="/settings" className="corner-settings" aria-label="الإعدادات" title="الإعدادات">
-            <IconGear size={19} />
-          </Link>
+          <nav className="corner-tools" aria-label="أدوات">
+            <Link href="/settings" className="corner-settings" aria-label="الإعدادات" title="الإعدادات">
+              <IconGear size={19} />
+            </Link>
+            <Link href="/search" className="corner-settings" aria-label="ابحث في المنهج" title="ابحث في المنهج">
+              <IconSearch size={18} />
+            </Link>
+            <Link href="/favorites" className="corner-settings" aria-label="المفضلة" title="المفضلة">
+              <IconStar size={18} />
+            </Link>
+            <Link href="/notes" className="corner-settings" aria-label="ملاحظاتي" title="ملاحظاتي">
+              <IconNote size={18} />
+            </Link>
+          </nav>
         </Providers>
       </body>
     </html>

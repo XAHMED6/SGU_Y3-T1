@@ -41,7 +41,7 @@ export default async function ReadPage({ params }: { params: Promise<{ id: strin
           <span className="book-foot">الكتاب الكامل · {arNum(PDF_PAGES[s.id] ?? 0)} صفحة</span>
         </div>
         <p className="no-print" style={{ marginTop: 34, display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <a className="btn gold" href={`../../pdfs/${s.id}.pdf`} target="_blank" rel="noreferrer">افتح PDF المادة</a>
+          <Link className="btn gold" href={`/pdfs/${s.id}.pdf`} target="_blank" rel="noreferrer">افتح PDF المادة</Link>
           <PrintButton />
           <Link className="btn tinted" href={`/subjects/${s.id}`}>ارجع لصفحة المادة</Link>
         </p>

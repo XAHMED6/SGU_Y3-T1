@@ -8,6 +8,8 @@ import Narration from './Narration';
 import Quiz from './Quiz';
 import VideoEmbed from './VideoEmbed';
 import { MarkDoneButton } from './Progress';
+import { FavoriteButton, LessonNotes } from './Personal';
+import { useEffect } from 'react';
 import { arNum } from '@/lib/arnum';
 import { IconPlay } from './Icons';
 import type { NarrSection } from '@/lib/narration';
@@ -38,6 +40,18 @@ const SUMMARY_BASE = 'https://ahmedmo701.github.io/sgu-book/assets/';
 export default function LessonClient(p: LessonClientProps) {
   const lab = p.kind === 'lab';
   const vars = { ['--subj' as any]: p.color } as React.CSSProperties;
+  const meta = {
+    subjectId: p.subjectId, subjectTitle: p.subjectTitleAr, color: p.color,
+    lessonIndex: p.index, lessonTitle: p.titleAr, sectionIndex: null, sectionTitle: null,
+  };
+  // Arriving from search/favorites: open the targeted important question.
+  useEffect(() => {
+    const m = window.location.hash.match(/^#q-(\d+)$/);
+    if (m) {
+      const el = document.getElementById(`q-${m[1]}`) as HTMLDetailsElement | null;
+      if (el) { el.open = true; el.scrollIntoView({ block: 'center' }); }
+    }
+  }, []);
   const links: [string, string][] = [
     ['#video', 'الفيديو'],
     ['#listen', 'اسمع الشرح'],
@@ -46,6 +60,7 @@ export default function LessonClient(p: LessonClientProps) {
     ...(p.traps.length ? [['#traps', 'فخاخ الامتحان'] as [string, string]] : []),
     ['#test', lab ? 'اختبار اللاب' : 'اختبار المحاضرة'],
     ['#files', 'الملفات'],
+    ['#notes', 'ملاحظاتي'],
   ];
 
   return (
@@ -59,6 +74,9 @@ export default function LessonClient(p: LessonClientProps) {
           {' · '}{arNum(p.narrationSections.length)} أقسام شرح
           {' · '}{arNum(p.quiz.length)} سؤال اختبار
         </p>
+        <div style={{ marginTop: 14 }}>
+          <FavoriteButton meta={meta} label />
+        </div>
       </header>
 
       <nav className="lecture-links" aria-label="أقسام الدرس">
@@ -90,7 +108,7 @@ export default function LessonClient(p: LessonClientProps) {
 
       <div id="listen" style={{ scrollMarginTop: 26 }}>
         <span id="explain" style={{ scrollMarginTop: 26 }} />
-        <Narration subjectId={p.subjectId} lectureIndex={p.index} color={p.color}
+        <Narration subjectId={p.subjectId} subjectTitle={p.subjectTitleAr} lessonTitle={p.titleAr} lectureIndex={p.index} color={p.color}
           lab={p.labGuide} sections={p.narrationSections} />
       </div>
 
@@ -98,7 +116,7 @@ export default function LessonClient(p: LessonClientProps) {
         <section id="questions" className="lecture-section" aria-label="الأسئلة المهمة">
           <h2>الأسئلة المهمة <span className="count">({arNum(p.important.length)} سؤال)</span></h2>
           {p.important.map((q, i) => (
-            <details key={i} className="qa">
+            <details key={i} id={`q-${i}`} className="qa">
               <summary>{arNum(i + 1)}. {q.q}</summary>
               <p>{q.a}</p>
             </details>
@@ -137,10 +155,10 @@ export default function LessonClient(p: LessonClientProps) {
             <span className="row-meta">PDF</span>
           </a>
         )}
-        <a className="plain-row" href={p.remadePdfHref} target="_blank" rel="noreferrer">
+        <Link className="plain-row" href={p.remadePdfHref} target="_blank" rel="noreferrer">
           <span className="row-name">الكتاب الكامل للمادة</span>
           <span className="row-meta">PDF</span>
-        </a>
+        </Link>
         {p.summaryPdf && (p.summaryPdf.bi || p.summaryPdf.en) && (
           <p className="footnote" style={{ marginTop: 12, lineHeight: 1.9 }}>
             نسخ تانية من الملخص:{' '}
@@ -156,6 +174,8 @@ export default function LessonClient(p: LessonClientProps) {
           </p>
         )}
       </section>
+
+      <LessonNotes meta={meta} />
 
       <div style={{ marginTop: 48 }}>
         <MarkDoneButton subjectId={p.subjectId} index={p.index} />

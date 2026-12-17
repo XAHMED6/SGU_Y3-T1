@@ -73,13 +73,17 @@ export default function SubjectClient(p: SubjectClientProps) {
           )}
         </div>
         <div className="book-cards">
-          <a className="book-card" href={`../../pdfs/${p.id}.pdf`} target="_blank" rel="noreferrer">
+          {/* next/link adds the /SGU_Y3-T1 basePath; a relative ../../ href
+              broke whenever the subject URL had no trailing slash. */}
+          <Link className="book-card" href={`/pdfs/${p.id}.pdf`} target="_blank" rel="noreferrer">
             <h3>الكتاب الكامل</h3>
             <p>{arNum(p.pdfPages)} صفحة PDF · الشرح المفصّل للمادة كلها</p>
-          </a>
+            <span className="book-card-open">افتح الكتاب ←</span>
+          </Link>
           <Link className="book-card" href={`/read/${p.id}`}>
             <h3>الملخص</h3>
             <p>{arNum(p.totalSections)} قسم شرح · اقرأ المادة كلها في صفحة واحدة</p>
+            <span className="book-card-open">اقرأ الملخص ←</span>
           </Link>
         </div>
       </div>
