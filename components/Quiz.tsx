@@ -11,9 +11,9 @@ export default function Quiz({questions,title}:{questions:QuizQ[];title:string})
     <p className="secondary">{questions.length} {lang==='ar'?'سؤال متاح، تصحيح فوري مع شرح.':'questions, instant feedback.'}</p>
     <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>{[10,20,questions.length].filter((v,ix,a)=>a.indexOf(v)===ix).map(n=>(
       <button key={n} className={count===n?'btn':'btn tinted'} onClick={()=>setCount(n)}>{n===questions.length?(lang==='ar'?'الكل':'All'):n}</button>))}
-      <button className="btn" onClick={()=>start()}>{lang==='ar'?'ابدأ الاختبار':'Start test'} ▶</button></div></div>;
+      <button className="btn" onClick={()=>start()}>{lang==='ar'?'ابدأ الاختبار':'Start test'}</button></div></div>;
   if(done) return <div className="card" style={{textAlign:'center'}}>
-    <div style={{fontSize:56}} aria-hidden>{score/run.length>=.7?'🏆':'💪'}</div>
+    <p className="eyebrow" style={{margin:0}}>{score/run.length>=.7?(lang==='ar'?'أحسنت، نتيجة ممتازة':'Great job'):(lang==='ar'?'كمّل، هتوصل':'Keep going')}</p>
     <h3 className="title1">{score} / {run.length}</h3>
     <p className="secondary">{Math.round(score/run.length*100)}%</p>
     <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
@@ -28,7 +28,7 @@ export default function Quiz({questions,title}:{questions:QuizQ[];title:string})
       return <button key={ix} className={`quiz-opt ltr ${cls}`} disabled={picked!==null}
         onClick={()=>{setPicked(ix); if(ix===q.answer)setScore(s=>s+1); else setWrong(w=>[...w,q]);}}>
         {String.fromCharCode(65+ix)}. {op}{picked!==null&&ix===q.answer?' ✓':picked===ix?' ✗':''}</button>})}
-    {picked!==null&&<><div className="callout">{picked===q.answer?'✅ ':'❌ '}{q.why||''}</div>
+    {picked!==null&&<><div className="callout">{picked===q.answer?(lang==='ar'?'إجابة صحيحة. ':'Correct. '):(lang==='ar'?'إجابة غلط. ':'Not quite. ')}{q.why||''}</div>
       <button className="btn" onClick={()=>{if(i+1>=run.length)setDone(true);else{setI(i+1);setPicked(null)}}}>
       {i+1>=run.length?(lang==='ar'?'النتيجة':'Result'):(lang==='ar'?'التالي':'Next')} ←</button></>}
   </div>;

@@ -280,7 +280,7 @@ export default function Narration({ subjectId, lectureIndex, color, sections, la
     <div ref={rootRef} style={{ '--narr-color': color } as React.CSSProperties}>
       <div className="narr-hero card">
         <div>
-          <h2 className="title2">🎧 اسمع الشرح</h2>
+          <h2 className="title2">اسمع الشرح</h2>
           <p className="secondary" style={{ margin: '6px 0 0', lineHeight: 1.7 }}>
             {lectureHasRecorded
               ? 'شرح صوتي مسجل بصوت بنت مصرية، والكلام بيتلون ويتحرك مع الصوت زي الفيديو.'
